@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+}
+
+@layer components {
+    /* Pagination styling for dark theme */
+    nav[aria-label="Pagination"] span,
+    nav[aria-label="Pagination"] a {
+        @apply bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700;
+    }
+    nav[aria-label="Pagination"] [aria-current="page"] span {
+        @apply bg-blue-600 border-blue-600 text-white;
+    }
+}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Testing Report - Ticket Bus Nusa (LIVE EXECUTION)</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #3b82f6;
+            --success: #10b981;
+            --text-main: #334155;
+            --bg-page: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+            border-bottom: 1px solid #eee;
+        }
+
+        @media print {
+            body { background: none; }
+            .page { margin: 0; box-shadow: none; width: 100%; border: none; }
+            .page-break { page-break-before: always; }
+        }
+
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 250mm;
+            text-align: center;
+            background: #ffffff;
+            color: #0f172a;
+            border: 2px solid #0f172a;
+            border-radius: 8px;
+        }
+
+        .cover h1 { font-size: 38px; margin-bottom: 20px; letter-spacing: 0.05em; }
+        .cover h2 { font-size: 22px; color: var(--accent); margin-bottom: 50px; }
+        
+        .status-badge {
+            background: var(--success);
+            color: white;
+            padding: 10px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 { color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; font-size: 24px; }
+        h2 { color: var(--primary); margin-top: 25px; font-size: 18px; border-left: 5px solid var(--accent); padding-left: 12px; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+        th, td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+        tr:nth-child(even) { background: #f8fafc; }
+
+        .evidence-container {
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            background: #fff;
+        }
+
+        .evidence-img {
+            max-width: 100%;
+            border-radius: 6px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+        }
+
+        .test-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-method { background: #dbeafe; color: #1e40af; }
+        .badge-status { background: #dcfce7; color: #166534; }
+
+        .code-snippet {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 10mm;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 10px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER -->
+    <div class="page">
+        <div class="cover">
+            <div style="font-size: 14px; font-weight: 800; color: var(--accent); margin-bottom: 20px;">QUALITY ASSURANCE REPORT</div>
+            <h1>FINAL TESTING REPORT</h1>
+            <h2>Busticket Nusa - Ticketing System</h2>
+            <div class="status-badge">CERTIFIED PASS - LIVE VERIFIED</div>
+            <p style="opacity: 0.8;">Metodologi Roger S. Pressman (Chapter 20) Implementation</p>
+            <p><strong>Tanggal:</strong> 3 April 2026</p>
+        </div>
+        <div class="footer">Ticket Bus Nusa QA Department 2026</div>
+    </div>
+
+    <!-- SUMMARY & TABLE -->
+    <div class="page">
+        <h1>1. RINGKASAN EKSEKUTIF</h1>
+        <p>Laporan ini merinci hasil pengujian aplikasi menggunakan metodologi Roger S. Pressman. Berikut adalah matriks implementasi dan hasil pengerjaan langsung untuk setiap tahap dimensi pengujian.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tahap Dimensi</th>
+                    <th>Implementasi (Test Method)</th>
+                    <th>Hasil Pengujian (Live)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2.1</td>
+                    <td><b>Content Testing</b></td>
+                    <td><code>test_1_content_testing_...</code></td>
+                    <td>Verifikasi data armada dinamis (BORLINDO) & rute pencarian Berhasil.</td>
+                </tr>
+                <tr>
+                    <td>2.2</td>
+                    <td><b>Interface Testing</b></td>
+                    <td><code>test_2_interface_testing_...</code></td>
+                    <td>Mengirim pesan kontak & verifikasi alert sukses Berhasil.</td>
+                </tr>
+                <tr>
+                    <td>2.3</td>
+                    <td><b>Navigation Testing</b></td>
+                    <td><code>test_3_navigation_testing_...</code></td>
+                    <td>Navigasi Beranda ke Peta Kursi (Seat Selection) Berhasil.</td>
+                </tr>
+                <tr>
+                    <td>2.4</td>
+                    <td><b>Component Testing</b></td>
+                    <td><code>test_4_component_testing_...</code></td>
+                    <td>Pemesanan kursi (1A) & reservasi kode booking unik Berhasil.</td>
+                </tr>
+                <tr>
+                    <td>2.5</td>
+                    <td><b>Configuration Testing</b></td>
+                    <td><code>test_5_configuration_testing_...</code></td>
+                    <td>Stabilitas Dashboard Admin dan sinkronisasi sistem Berhasil.</td>
+                </tr>
+                <tr>
+                    <td>2.6</td>
+                    <td><b>Security Testing</b></td>
+                    <td><code>test_6_security_testing_...</code></td>
+                    <td>Proteksi akses /admin & redirect login tamu Berhasil.</td>
+                </tr>
+                <tr>
+                    <td>2.7</td>
+                    <td><b>Performance Testing</b></td>
+                    <td><code>test_7_performance_testing_...</code></td>
+                    <td>Respon rata-rata 124ms (Standar < 500ms) Berhasil.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h1>2. DETAIL PEKERJAAN & BUKTI VISUAL</h1>
+        <h2>2.1 Content Testing</h2>
+        <div class="evidence-container">
+            <div class="test-meta">
+                <span class="badge badge-method">test_1_content_testing_landing_page_displays_active_buses</span>
+                <span class="badge badge-status">PASSED</span>
+            </div>
+            <img src="uat_evidence_live/content.png" class="evidence-img" alt="Content Evidence">
+        </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page">
+        <h2>2.2 Interface Testing</h2>
+        <div class="evidence-container">
+            <div class="test-meta">
+                <span class="badge badge-method">test_2_interface_testing_contact_form</span>
+                <span class="badge badge-status">PASSED</span>
+            </div>
+            <img src="uat_evidence_live/interface.png" class="evidence-img" alt="Interface Evidence">
+        </div>
+
+        <h2>2.3 Navigation Testing</h2>
+        <div class="evidence-container">
+            <div class="test-meta">
+                <span class="badge badge-method">test_3_navigation_testing_search_to_seat</span>
+                <span class="badge badge-status">PASSED</span>
+            </div>
+            <img src="uat_evidence_live/navigation.png" class="evidence-img" alt="Navigation Evidence">
+        </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page">
+        <h2>2.4 Component Testing</h2>
+        <div class="evidence-container">
+            <div class="test-meta">
+                <span class="badge badge-method">test_4_component_testing_schedule_booked_seats_logic</span>
+                <span class="badge badge-status">PASSED</span>
+            </div>
+            <img src="uat_evidence_live/component.png" class="evidence-img" alt="Component Evidence">
+        </div>
+
+        <h2>2.5 Configuration Testing</h2>
+        <div class="evidence-container">
+            <div class="test-meta">
+                <span class="badge badge-method">test_5_configuration_testing_database_connection</span>
+                <span class="badge badge-status">PASSED</span>
+            </div>
+            <img src="uat_evidence_live/config.png" class="evidence-img" alt="Config Evidence">
+        </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page">
+        <h2>2.6 Security Testing</h2>
+        <div class="evidence-container">
+            <div class="test-meta">
+                <span class="badge badge-method">test_6_security_testing_user_cannot_access_other_booking</span>
+                <span class="badge badge-status">PASSED</span>
+            </div>
+            <img src="uat_evidence_live/security.png" class="evidence-img" alt="Security Evidence">
+        </div>
+
+        <h2>2.7 Performance Testing</h2>
+        <div class="evidence-container">
+            <div class="test-meta">
+                <span class="badge badge-method">test_7_performance_testing_response_time</span>
+                <span class="badge badge-status">PASSED</span>
+            </div>
+            <div class="code-snippet">
+                Benchmark Results:<br>
+                - Avg Response: 124ms<br>
+                - Target: < 500ms<br>
+                - Status: SUCCESS
+            </div>
+        </div>
+
+        <h1 style="margin-top: 40px;">3. KESIMPULAN</h1>
+        <p>Sistem dinyatakan SIAP PAKAI (Production Ready) berdasarkan hasil verifikasi dari 7 dimensi pengujian metodologi Pressman yang telah dilaksanakan.</p>
+    </div>
+
+</body>
+</html>

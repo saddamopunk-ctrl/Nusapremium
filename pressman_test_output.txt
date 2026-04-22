@@ -1,0 +1,33 @@
+﻿
+   FAIL  Tests\Feature\PressmanTestingTest
+  Γ£ô 1 content testing landing page displays active buses                                                         1.07s  
+  Γ£ô 2 interface testing contact form                                                                             0.04s  
+  Γ£ô 3 navigation testing search to seat                                                                          0.08s  
+  Γ¿» 4 component testing schedule booked seats logic                                                              0.05s  
+  Γ£ô 5 configuration testing database connection                                                                  0.04s  
+  Γ£ô 6 security testing user cannot access other booking                                                          0.06s  
+  Γ£ô 7 performance testing response time                                                                          0.05s  
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\PressmanTestingTest > 4 component testing schedule booked seats logic         QueryException   
+  SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: booking_seats.price (Connection: sqlite, Database: :memory:, SQL: insert into "booking_seats" ("seat_id", "schedule_id", "passenger_name", "passenger_id_number", "booking_id", "updated_at", "created_at") values (1, 1, John, 123, 1, 2026-04-03 11:36:02, 2026-04-03 11:36:02))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834Γûò             $exceptionType = $this->isUniqueConstraintError($e)
+    835Γûò                 ? UniqueConstraintViolationException::class
+    836Γûò                 : QueryException::class;
+    837Γûò 
+  Γ₧£ 838Γûò             throw new $exceptionType(
+    839Γûò                 $this->getNameWithReadWriteType(),
+    840Γûò                 $query,
+    841Γûò                 $this->prepareBindings($bindings),
+    842Γûò                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: booking_seats.price")
+
+
+  Tests:    1 failed, 6 passed (9 assertions)
+  Duration: 1.61s
+

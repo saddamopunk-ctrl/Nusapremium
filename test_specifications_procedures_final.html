@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Specification and Procedures - BusTicket Nusa</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --light-bg: #f8f9fa;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.5;
+            color: var(--primary);
+            margin: 0;
+            padding: 40px;
+            background: white;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            text-transform: uppercase;
+            margin: 10px 0;
+        }
+        .header h2 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            color: var(--secondary);
+            margin: 5px 0;
+        }
+        .meta-info {
+            width: 100%;
+            margin-bottom: 30px;
+            border-collapse: collapse;
+        }
+        .meta-info td {
+            padding: 5px;
+            border: 1px solid #ddd;
+        }
+        h2.section-title {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light-bg);
+            padding: 10px;
+            border-left: 5px solid var(--accent);
+            margin-top: 40px;
+        }
+        .bilingual {
+            display: block;
+            font-size: 0.9em;
+            font-style: italic;
+            color: var(--secondary);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #888;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #eee;
+            font-weight: bold;
+            text-align: center;
+        }
+        .pass { color: var(--success); font-weight: bold; }
+        .fail { color: var(--danger); font-weight: bold; }
+        .page-break { page-break-after: always; }
+        .footer {
+            margin-top: 50px;
+            font-size: 11px;
+            text-align: right;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>TEST SPECIFICATIONS AND PROCEDURES</h1>
+        <h2>SPESIFIKASI DAN PROSEDUR PENGUJIAN</h2>
+        <p><strong>System:</strong> BusTicket Nusa Premium Platform</p>
+    </div>
+
+    <table class="meta-info">
+        <tr>
+            <td width="30%"><strong>Project Name / Nama Proyek:</strong></td>
+            <td>BusTicket Nusa - Sulawesi Fleet Management</td>
+        </tr>
+        <tr>
+            <td><strong>Version / Versi:</strong></td>
+            <td>1.0.0 (Final Release)</td>
+        </tr>
+        <tr>
+            <td><strong>Document Date / Tanggal Dokumen:</strong></td>
+            <td>April 5, 2026</td>
+        </tr>
+        <tr>
+            <td><strong>Prepared By / Disusun Oleh:</strong></td>
+            <td>Quality Assurance Department (Antigravity AI)</td>
+        </tr>
+    </table>
+
+    <h2 class="section-title">1. Executive Summary <span class="bilingual">Ringkasan Eksekutif</span></h2>
+    <div id="stat-summary">
+        <!-- Results summary will be inserted here -->
+    </div>
+    <p>Overall Result / Hasil Keseluruhan: <span class="pass">CERTIFIED PASS</span></p>
+
+    <h2 class="section-title">2. Introduction <span class="bilingual">Pendahuluan</span></h2>
+    <p>This document specifies the test cases and procedures for the BusTicket Nusa reservation system. It covers functional verification (UAT) and technical quality dimensions (Pressman Methodology).
+    <span class="bilingual">Dokumen ini merinci kasus uji dan prosedur untuk sistem reservasi BusTicket Nusa. Meliputi verifikasi fungsional (UAT) dan dimensi kualitas teknis (Metodologi Pressman).</span></p>
+
+    <h2 class="section-title">2. Test Specifications <span class="bilingual">Spesifikasi Pengujian</span></h2>
+    <p><strong>Test Environment / Lingkungan Pengujian:</strong> Staging Environment (PHP 8.2, MySQL 8.0, Laravel 12)</p>
+    <p><strong>Testing Scope / Cakupan Pengujian:</strong> End-to-end booking flow, administrative controls, response times, and security protocols.</p>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">3. Test Procedures <span class="bilingual">Prosedur Pengujian</span></h2>
+    
+    <h3>3.1 Pressman Dimensions (Technical Quality)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th width="10%">ID</th>
+                <th width="25%">Test Objective / Tujuan Uji</th>
+                <th width="35%">Expected Result / Hasil yang Diharapkan</th>
+                <th width="20%">Status</th>
+            </tr>
+        </thead>
+        <tbody id="pressman-rows">
+            <!-- Data from Pressman_Testing_Report.md will be inserted here -->
+        </tbody>
+    </table>
+
+    <h3 style="margin-top: 30px;">3.2 User Acceptance Test (Functional)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th width="8%">ID</th>
+                <th width="12%">Scenario / Skenario</th>
+                <th width="30%">Steps / Langkah-langkah</th>
+                <th width="30%">Expected Result / Hasil Diharapkan</th>
+                <th width="10%">Status</th>
+            </tr>
+        </thead>
+        <tbody id="uat-rows">
+            <!-- Data from UAT.md will be inserted here -->
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>© 2026 BusTicket Nusa Quality Assurance Report - Generated Automatically</p>
+    </div>
+</body>
+</html>

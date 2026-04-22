@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesifikasi Pengujian dan Prosedur — BusTicket Nusa Premium v1.0</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #000000;
+            --primary-light: #222222;
+            --accent: #333333;
+            --accent-dark: #000000;
+            --success: #000000;
+            --warning: #444444;
+            --danger: #000000;
+            --bg-white: #ffffff;
+            --bg-light: #ffffff;
+            --bg-card: #f9f9f9;
+            --text-primary: #000000;
+            --text-secondary: #333333;
+            --text-muted: #666666;
+            --border-color: #000000;
+            --border-accent: #000000;
+            --gold: #000000;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-white);
+            color: var(--text-primary);
+            font-size: 10pt;
+            line-height: 1.6;
+        }
+
+        /* ── Cover Page ── */
+        .cover-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #ffffff;
+            border: 4px solid #000;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(0,0,0,0.02) 20px, rgba(0,0,0,0.02) 40px);
+        }
+
+        .cover-badge {
+            background: #000;
+            color: #fff;
+            padding: 8px 30px;
+            font-size: 10pt;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .cover-page h1 {
+            font-size: 32pt;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 10px;
+            position: relative;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .cover-page h2 {
+            font-size: 16pt;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .cover-meta {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 50px;
+            text-align: left;
+            background: #fff;
+            border: 2px solid #000;
+            padding: 30px 40px;
+        }
+
+        .cover-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .cover-meta-label {
+            font-size: 8pt;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .cover-meta-value {
+            font-size: 11pt;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .cover-status {
+            margin-top: 40px;
+            padding: 12px 40px;
+            border: 2px solid #000;
+            color: #000;
+            font-weight: 800;
+            font-size: 14pt;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .cover-footer {
+            position: absolute;
+            bottom: 40px;
+            color: #000;
+            font-size: 9pt;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ── Content Pages ── */
+        .content {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        /* ── Test Procedures (Formal Style) ── */
+        .test-case-container {
+            margin-bottom: 40px;
+            border: 1px solid #000;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .test-header-top {
+            font-size: 11pt;
+            font-weight: 400;
+            color: #666;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .test-metadata {
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 5px 10px;
+            font-size: 10pt;
+        }
+
+        .test-metadata .label {
+            font-weight: 700;
+        }
+
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .test-table th, .test-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 9pt;
+        }
+
+        .test-table th {
+            background: #f2f2f2;
+            font-weight: 700;
+        }
+
+        .col-step { width: 60px; text-align: center !important; }
+        .col-action { width: 250px; }
+        .col-expected { width: 250px; }
+        .col-observed { width: 150px; }
+        .col-result { width: 80px; }
+
+        .page-break { page-break-after: always; }
+
+
+        /* ── Section Headers ── */
+        .section-number {
+            display: inline-block;
+            border: 1.5px solid #000;
+            color: #000;
+            font-size: 10pt;
+            font-weight: 800;
+            padding: 4px 15px;
+            margin-bottom: 10px;
+        }
+
+        h2.section-title {
+            font-size: 20pt;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #000;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h3.subsection-title {
+            font-size: 14pt;
+            font-weight: 800;
+            color: #000;
+            margin: 30px 0 15px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #000;
+        }
+
+        h4.domain-title {
+            font-size: 12pt;
+            font-weight: 800;
+            color: #000;
+            margin: 20px 0 10px 0;
+            text-decoration: underline;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 10pt;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* ── Tables ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 9pt;
+            border: 1px solid #000;
+        }
+
+        thead th {
+            background: #000;
+            color: #fff;
+            font-weight: 700;
+            padding: 12px;
+            text-align: left;
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid #000;
+        }
+
+        tbody td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #000;
+            vertical-align: top;
+            color: #000;
+        }
+
+        tbody tr:nth-child(even) { background: #fefefe; }
+        tbody tr:nth-child(odd) { background: #ffffff; }
+
+        .id-cell {
+            font-weight: 700;
+            color: #000;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+        }
+
+        .method-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 8pt;
+            color: #333;
+            word-break: break-all;
+        }
+
+        /* ── Step tables ── */
+        .step-num {
+            text-align: center;
+            font-weight: 800;
+            color: #000;
+            font-size: 11pt;
+            border: 1px solid #000;
+        }
+
+        /* ── Info Boxes ── */
+        .info-box {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+
+        .info-box p {
+            color: #000;
+            font-size: 9.5pt;
+            line-height: 1.65;
+        }
+
+        .info-box strong { color: #000; }
+
+        /* ── Result Badge ── */
+        .badge-pass {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 2px 12px;
+            font-weight: 800;
+            font-size: 8pt;
+            text-transform: uppercase;
+        }
+
+        .badge-time {
+            display: inline-block;
+            border: 1px solid #000;
+            color: #000;
+            padding: 2px 10px;
+            font-weight: 700;
+            font-size: 8pt;
+        }
+
+        /* ── Summary Stats ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 22pt;
+            font-weight: 900;
+            color: #000;
+        }
+
+        .stat-card .stat-label {
+            font-size: 8pt;
+            color: #000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ── TOC ── */
+        .toc {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .toc h3 {
+            font-size: 12pt;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 14px;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #000;
+            color: #000;
+            font-size: 11pt;
+        }
+
+        .toc-item:last-child { border-bottom: none; }
+        .toc-item span:first-child { font-weight: 700; color: #000; }
+
+        /* ── Footer Note ── */
+        .fqt-note {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .fqt-note h4 {
+            color: #000;
+            font-size: 11pt;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .fqt-note p {
+            color: #000;
+            font-size: 10pt;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* ── Signature Block ── */
+        .signature-block {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .signature-item {
+            text-align: center;
+            padding-top: 14px;
+        }
+
+        .signature-item .sig-role {
+            font-size: 8pt;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+        }
+
+        .signature-item .sig-line {
+            border-top: 1px solid var(--text-muted);
+            padding-top: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 10pt;
+        }
+
+        .signature-item .sig-date {
+            font-size: 8pt;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ── Numbered List ── */
+        ol.scope-list {
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 9.5pt;
+        }
+
+        ol.scope-list li {
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+
+        ol.scope-list li strong {
+            color: var(--text-primary);
+        }
+
+        code {
+            background: #edf2f7;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 8.5pt;
+            color: #c53030;
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .cover-page { height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- COVER PAGE                                                      -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="cover-page">
+    <div class="cover-badge">📋 Dokumen Pengujian Resmi</div>
+    <h1>Spesifikasi Pengujian<br>dan Prosedur</h1>
+    <h2>BusTicket Nusa Premium — Versi 1.0</h2>
+
+    <div class="cover-meta">
+        <div class="cover-meta-item">
+            <span class="cover-meta-label">Nama Proyek</span>
+            <span class="cover-meta-value">BusTicket Nusa Premium</span>
+        </div>
+        <div class="cover-meta-item">
+            <span class="cover-meta-label">Versi Dokumen</span>
+            <span class="cover-meta-value">1.0 — Final</span>
+        </div>
+        <div class="cover-meta-item">
+            <span class="cover-meta-label">Platform</span>
+            <span class="cover-meta-value">Laravel 12 + Tailwind CSS + AlpineJS</span>
+        </div>
+        <div class="cover-meta-item">
+            <span class="cover-meta-label">Tanggal Dokumen</span>
+            <span class="cover-meta-value">5 April 2026</span>
+        </div>
+        <div class="cover-meta-item">
+            <span class="cover-meta-label">Disusun Oleh</span>
+            <span class="cover-meta-value">QA Department</span>
+        </div>
+        <div class="cover-meta-item">
+            <span class="cover-meta-label">Lingkungan Uji</span>
+            <span class="cover-meta-value">Staging / Lokal</span>
+        </div>
+    </div>
+
+    <div class="cover-status">✅ STATUS: CERTIFIED PASS — SELURUH PENGUJIAN LULUS</div>
+
+    <div class="cover-footer">BusTicket Nusa — Quality Assurance Department &copy; 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- TABLE OF CONTENTS                                               -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="content">
+    <div class="toc">
+        <h3>📑 Daftar Isi</h3>
+        <div class="toc-item"><span>1. Ruang Lingkup</span><span>3</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.2 Ringkasan</span><span>3</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.3 Pengujian Kinerja</span><span>4</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;1.4 Pengujian dan Evaluasi Keamanan</span><span>3</span></div>
+        <div class="toc-item"><span>2. Dokumen yang Dirujuk</span><span>4</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;2.1 Referensi Regulasi</span><span>4</span></div>
+        <div class="toc-item"><span>3. Spesifikasi Pengujian</span><span>5</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.2 Fitur yang Tidak Akan Diuji</span><span>5</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.3 Penyempurnaan Pendekatan</span><span>6</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.5 Spesifikasi Masukan</span><span>6</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.6 Spesifikasi Keluaran</span><span>6</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3.7 Kebutuhan Lingkungan</span><span>7</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.7.1 Perangkat Keras</span><span>7</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.7.2 Perangkat Lunak</span><span>7</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.7.3 Kebutuhan Lainnya</span><span>7</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3A. Domain Autentikasi dan Otorisasi</span><span>8</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3B. Domain Platform Publik dan Pencarian</span><span>8</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3C. Domain Alur Pemesanan dan Pembayaran</span><span>8</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3D. Domain Manajemen Administrator</span><span>9</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3E. Domain Otomasi Sistem</span><span>9</span></div>
+        <div class="toc-item"><span>&nbsp;&nbsp;&nbsp;3F. Dimensi Pressman (Roger S. Pressman)</span><span>9</span></div>
+        <div class="toc-item"><span>4. Prosedur Pengujian</span><span>10</span></div>
+        <div class="toc-item"><span>5. Catatan Proses FQT</span><span>16</span></div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">20</div>
+            <div class="stat-label">Skenario UAT</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">7</div>
+            <div class="stat-label">Dimensi Pressman</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Tingkat Kelulusan</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">124ms</div>
+            <div class="stat-label">Waktu Respons</div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 1: RUANG LINGKUP                                        -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="content">
+    <div class="section-number">BAB 1</div>
+    <h2 class="section-title">Ruang Lingkup</h2>
+
+    <p class="section-desc">
+        Dokumen ini mencakup seluruh spesifikasi pengujian dan prosedur yang dirancang untuk memvalidasi fungsionalitas sistem <strong>BusTicket Nusa Premium v1.0</strong> — sebuah platform reservasi tiket bus daring yang melayani rute antar kota di Pulau Sulawesi. Pengujian mencakup <strong>20 skenario UAT</strong> dan <strong>7 dimensi Pressman</strong>, yang secara kolektif menguji keseluruhan alur bisnis mulai dari registrasi pengguna, pencarian rute, pemesanan kursi, pembayaran, hingga penerbitan tiket elektronik dan pengelolaan administratif.
+    </p>
+
+    <p class="section-desc">Ruang lingkup pengujian meliputi lima domain fungsional utama:</p>
+
+    <ol class="scope-list">
+        <li><strong>Autentikasi dan Otorisasi</strong> — Registrasi, login, logout, serta pembatasan akses berbasis peran (RBAC).</li>
+        <li><strong>Platform Publik dan Pencarian</strong> — Tampilan halaman utama, modal armada, pencarian rute khusus Sulawesi, dan validasi masukan.</li>
+        <li><strong>Alur Pemesanan dan Pembayaran</strong> — Pemilihan kursi, pengisian data penumpang, pengunggahan bukti pembayaran, riwayat pemesanan, dan pembatalan.</li>
+        <li><strong>Manajemen Administrator</strong> — Verifikasi dan penolakan pembayaran, pengelolaan bus, jadwal, rute, serta penetapan harga berbasis Haversine.</li>
+        <li><strong>Otomasi Sistem</strong> — Logika kedaluwarsa otomatis, notifikasi WhatsApp, dan pencetakan tiket elektronik.</li>
+    </ol>
+
+    <div class="info-box">
+        <p><strong>Catatan:</strong> Seluruh pengujian dilaksanakan pada lingkungan staging/lokal dengan URL dasar <strong>http://127.0.0.1:8000</strong>. Sistem dibangun menggunakan stack teknologi Laravel 12, Tailwind CSS, AlpineJS, dan MySQL. Pengujian UAT dieksekusi pada 29 Maret 2026, sedangkan pengujian Pressman diverifikasi pada 3 April 2026.</p>
+    </div>
+
+    <!-- 1.2 Ringkasan -->
+    <h3 class="subsection-title">1.2 Ringkasan</h3>
+    <p class="section-desc">
+        Dokumen <strong>Spesifikasi Pengujian dan Prosedur</strong> ini memuat seluruh ruang lingkup, dokumen yang dirujuk,
+        spesifikasi atau skenario pengujian, serta prosedur pengujian yang diterapkan pada sistem
+        <strong>BusTicket Nusa Premium v1.0 (BTNS v1.0)</strong> — platform reservasi tiket bus daring berbasis web yang
+        melayani rute antar kota di wilayah Sulawesi. Dokumen ini memberikan deskripsi rinci mengenai setiap
+        spesifikasi atau skenario pengujian beserta persyaratan atau Kasus Penggunaan (<em>Use Case</em>) yang diujinya.
+    </p>
+    <p class="section-desc">
+        Setiap persyaratan yang berasal dari Laporan Matriks Ketertelusuran Persyaratan (RTM) atau Kasus Penggunaan
+        mencakup <strong>identifikasi (ID) unik</strong> — berbentuk kode seperti <code>UAT-01</code> s.d. <code>UAT-20</code>
+        untuk skenario UAT, dan <code>PSM-01</code> s.d. <code>PSM-07</code> untuk dimensi Pressman — serta
+        <strong>fungsionalitas yang ditentukan</strong> sesuai alur bisnis sistem. Prosedur pengujian menjelaskan langkah demi
+        langkah, hasil yang diharapkan, serta kondisi khusus yang diperlukan selama pengujian berlangsung.
+    </p>
+
+    <div class="info-box">
+        <p>
+            <strong>Peran Pemimpin Pengembangan Sistem (SDL):</strong> Selama pelaksanaan Pengujian Integrasi Sistem,
+            Pemimpin Pengembangan Sistem (<em>System Development Lead / SDL</em>) mengedit dan menyempurnakan
+            Spesifikasi/Skenario dan Prosedur Pengujian ini. Dokumen yang telah difinalisasi kemudian digunakan oleh
+            staf penguji sebagai dasar untuk melaksanakan
+            <strong>Pengujian Kualifikasi Fungsional (Functional Qualification Testing / FQT)</strong>
+            guna menentukan kemampuan sistem <strong>BTNS v1.0</strong> dalam memenuhi seluruh persyaratan fungsional
+            yang telah ditetapkan.
+        </p>
+    </div>
+
+    <p class="section-desc">
+        Staf penguji berwenang untuk memperbarui Spesifikasi atau Skenario dan Prosedur Pengujian ini sesuai kebutuhan
+        selama proses FQT berlangsung. Seluruh pembaruan akan dicatat dan didokumentasikan pada bagian
+        <strong>Catatan Proses FQT</strong> (lihat Bab 5) untuk menjaga integritas dan ketertelusuran dokumen.
+        Ringkasan hasil pengujian <strong>BTNS v1.0</strong> adalah sebagai berikut:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:200px">Aspek Pengujian</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Jumlah Skenario UAT</strong></td>
+                <td>20 skenario fungsional yang masing-masing memiliki ID unik (UAT-01 s.d. UAT-20), mencakup seluruh alur bisnis dari registrasi pengguna hingga otomasi sistem.</td>
+            </tr>
+            <tr>
+                <td><strong>Jumlah Dimensi Pressman</strong></td>
+                <td>7 dimensi kualitas perangkat lunak (PSM-01 s.d. PSM-07) berdasarkan metodologi Roger S. Pressman: Content, Interface, Navigation, Component, Configuration, Security, dan Performance.</td>
+            </tr>
+            <tr>
+                <td><strong>Tingkat Kelulusan</strong></td>
+                <td>100% — Seluruh skenario pengujian dinyatakan <strong>LULUS (PASS)</strong> dan sistem memenuhi seluruh persyaratan fungsional yang telah ditetapkan.</td>
+            </tr>
+            <tr>
+                <td><strong>Pelaksana Pengujian</strong></td>
+                <td>QA Department — BusTicket Nusa, dengan pengujian UAT dilaksanakan pada <strong>29 Maret 2026</strong> dan pengujian Pressman diverifikasi pada <strong>3 April 2026</strong>.</td>
+            </tr>
+            <tr>
+                <td><strong>Lingkungan Pengujian</strong></td>
+                <td>Staging/Lokal — Laravel 12, Tailwind CSS, AlpineJS, MySQL · URL Dasar: <code>http://127.0.0.1:8000</code></td>
+            </tr>
+            <tr>
+                <td><strong>Status Akhir Sistem</strong></td>
+                <td><strong>CERTIFIED PASS</strong> — BTNS v1.0 dinyatakan layak untuk memenuhi persyaratan fungsional dan siap untuk tahap evaluasi selanjutnya.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 1.3 Pengujian Kinerja -->
+    <h3 class="subsection-title">1.3 Pengujian Kinerja</h3>
+    <p class="section-desc">
+        Dokumen ini tidak membahas Pengujian Kinerja untuk <strong>BTNS v1.0</strong> (<em>BusTicket Nusa System versi 1.0</em>).
+    </p>
+    <p class="section-desc">
+        Meskipun pengujian responsivitas dasar telah dilaksanakan sebagai bagian dari dimensi Pressman (PSM-07) dengan hasil waktu respons <strong>124 milidetik</strong> pada halaman utama, pengujian tersebut bersifat fungsional dan bukan merupakan pengujian kinerja secara menyeluruh.
+    </p>
+    <p class="section-desc">
+        Pengujian Kinerja yang dimaksud — termasuk namun tidak terbatas pada <strong>pengujian beban (<em>load testing</em>)</strong>, <strong>pengujian tegangan (<em>stress testing</em>)</strong>, <strong>pengujian daya tahan (<em>endurance testing</em>)</strong>, dan <strong>pengujian skalabilitas (<em>scalability testing</em>)</strong> — akan didokumentasikan dalam dokumen terpisah apabila diperlukan pada fase selanjutnya.
+    </p>
+
+    <!-- 1.4 Pengujian dan Evaluasi Keamanan -->
+    <h3 class="subsection-title">1.4 Pengujian dan Evaluasi Keamanan</h3>
+    <p class="section-desc">
+        Dokumen ini tidak membahas Pengujian dan Evaluasi Keamanan (ST&amp;E) Sertifikasi dan Akreditasi (C&amp;A) untuk <strong>BTNS v1.0</strong> (<em>BusTicket Nusa System versi 1.0</em>).
+    </p>
+    <p class="section-desc">
+        Meskipun pengujian keamanan dasar telah dilaksanakan sebagai bagian dari dimensi Pressman (PSM-06) — yang memvalidasi bahwa proteksi akses berbasis peran (RBAC) dan isolasi data antar pengguna berfungsi sebagaimana mestinya — pengujian tersebut terbatas pada verifikasi fungsional kontrol akses dan bukan merupakan Pengujian dan Evaluasi Keamanan secara komprehensif.
+    </p>
+    <p class="section-desc">
+        Pengujian ST&amp;E yang dimaksud — termasuk namun tidak terbatas pada <strong>pengujian penetrasi (<em>penetration testing</em>)</strong>, <strong>pemindaian kerentanan (<em>vulnerability scanning</em>)</strong>, <strong>audit kepatuhan (<em>compliance auditing</em>)</strong>, serta <strong>penilaian risiko (<em>risk assessment</em>)</strong> — akan didokumentasikan dalam dokumen terpisah sebagai bagian dari proses Sertifikasi dan Akreditasi apabila sistem akan dipindahkan ke lingkungan produksi.
+    </p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 2: DOKUMEN YANG DIRUJUK                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="content">
+    <div class="section-number">BAB 2</div>
+    <h2 class="section-title">Dokumen yang Dirujuk</h2>
+
+    <!-- 2.1 Referensi Regulasi -->
+    <h3 class="subsection-title">2.1 Referensi Regulasi</h3>
+    <p class="section-desc">
+        Bagian 508 dari Undang-Undang Rehabilitasi (<em>Rehabilitation Act</em>, 29 USC §794d), sebagaimana diubah oleh Undang-Undang Alokasi Konstruksi Militer untuk Tahun Anggaran 2001 (<em>Military Construction Appropriations Act</em>, PL 106-246), Juli 2000, mewajibkan bahwa setiap teknologi elektronik dan informasi yang dikembangkan, diadakan, dipelihara, atau digunakan harus dapat diakses oleh penyandang disabilitas.
+    </p>
+    <p class="section-desc">Dalam konteks <strong>BTNS v1.0</strong>, kepatuhan terhadap ketentuan aksesibilitas ini diterapkan melalui:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:200px">Aspek Aksesibilitas</th>
+                <th>Implementasi pada BTNS v1.0</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Struktur Semantik</strong></td>
+                <td>Penggunaan elemen HTML5 semantik (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>) pada seluruh halaman publik dan admin.</td>
+            </tr>
+            <tr>
+                <td><strong>Navigasi Papan Ketik</strong></td>
+                <td>Seluruh elemen interaktif (tombol, tautan, formulir) dapat diakses melalui navigasi papan ketik (<em>keyboard navigation</em>) tanpa memerlukan perangkat penunjuk.</td>
+            </tr>
+            <tr>
+                <td><strong>Kontras Warna</strong></td>
+                <td>Antarmuka menggunakan rasio kontras yang memadai antara teks dan latar belakang pada seluruh halaman konten.</td>
+            </tr>
+            <tr>
+                <td><strong>Label Formulir</strong></td>
+                <td>Setiap kolom masukan pada formulir pencarian, pemesanan, dan pembayaran dilengkapi dengan label yang terkait secara eksplisit.</td>
+            </tr>
+            <tr>
+                <td><strong>Teks Alternatif</strong></td>
+                <td>Gambar armada bus dan bukti pembayaran dilengkapi atribut <code>alt</code> yang deskriptif.</td>
+            </tr>
+            <tr>
+                <td><strong>Pesan Kesalahan</strong></td>
+                <td>Validasi formulir menghasilkan pesan kesalahan yang jelas dan dapat dibaca oleh pembaca layar (<em>screen reader</em>).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="fqt-note">
+        <h4>📌 Catatan Kepatuhan</h4>
+        <p>Meskipun BTNS v1.0 mengadopsi prinsip-prinsip aksesibilitas dasar, audit kepatuhan penuh terhadap standar WCAG 2.1 Level AA — sebagaimana dipersyaratkan oleh pembaruan Bagian 508 — belum dilaksanakan secara formal dan direkomendasikan untuk fase pengembangan berikutnya.</p>
+    </div>
+
+    <!-- 2.2 Dokumen Acuan -->
+    <h3 class="subsection-title">2.2 Dokumen Acuan</h3>
+    <p class="section-desc">Dokumen-dokumen berikut menjadi acuan utama dalam penyusunan spesifikasi pengujian dan prosedur ini:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40px">No</th>
+                <th>Dokumen Rujukan</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="step-num">1</td>
+                <td><strong>Laporan UAT BusTicket Nusa Premium</strong></td>
+                <td>Dokumen pengujian penerimaan pengguna yang memuat 20 skenario uji beserta bukti visual, dieksekusi pada 29 Maret 2026.</td>
+            </tr>
+            <tr>
+                <td class="step-num">2</td>
+                <td><strong>Laporan Pengujian Pressman (Roger S. Pressman)</strong></td>
+                <td>Dokumen pengujian berdasarkan 7 dimensi metodologi Pressman, diverifikasi secara langsung pada 3 April 2026.</td>
+            </tr>
+            <tr>
+                <td class="step-num">3</td>
+                <td><strong>Matriks Ketertelusuran Persyaratan (RTM)</strong></td>
+                <td>Pemetaan setiap persyaratan fungsional terhadap skenario pengujian yang bersesuaian.</td>
+            </tr>
+            <tr>
+                <td class="step-num">4</td>
+                <td><strong>Spesifikasi Teknis Arsitektur Sistem</strong></td>
+                <td>Dokumentasi stack teknologi: Laravel 12, Tailwind CSS, AlpineJS, MySQL, DomPDF, Fonnte API.</td>
+            </tr>
+            <tr>
+                <td class="step-num">5</td>
+                <td><strong><em>Software Engineering</em> — Roger S. Pressman</strong></td>
+                <td>Acuan metodologi pengujian dimensi: Content, Interface, Navigation, Component, Configuration, Security, dan Performance.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 3: SPESIFIKASI PENGUJIAN                                -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="content">
+    <div class="section-number">BAB 3</div>
+    <h2 class="section-title">Spesifikasi Pengujian</h2>
+
+    <p class="section-desc">
+        Setiap spesifikasi pengujian memiliki <strong>identifikasi (ID) unik</strong> dan <strong>fungsionalitas yang ditentukan</strong>. Seluruh skenario dipetakan ke persyaratan fungsional pada Laporan RTM sehingga ketertelusuran antara kebutuhan bisnis dan kasus uji terjamin sepenuhnya.
+    </p>
+
+    <!-- 3.2 Fitur yang Tidak Akan Diuji -->
+    <h3 class="subsection-title">3.2 Fitur yang Tidak Akan Diuji</h3>
+    <p class="section-desc">
+        Pengujian untuk <strong>BTNS v1.0</strong> difokuskan pada fitur-fitur fungsional inti yang secara langsung mendukung alur bisnis pemesanan tiket bus. Fitur-fitur berikut berada di luar cakupan pengujian dan tidak akan diuji dalam siklus ini:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:40px">No</th>
+                <th style="width:200px">Fitur yang Dikecualikan</th>
+                <th>Alasan Pengecualian</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="step-num">1</td>
+                <td><strong>Integrasi Payment Gateway Pihak Ketiga</strong></td>
+                <td>Sistem saat ini menggunakan mekanisme verifikasi pembayaran manual (unggah bukti transfer). Integrasi langsung dengan gateway pembayaran (Midtrans, Xendit, dll.) belum diimplementasikan pada versi ini.</td>
+            </tr>
+            <tr>
+                <td class="step-num">2</td>
+                <td><strong>Pengujian Kinerja Beban Tinggi</strong></td>
+                <td>Pengujian beban (<em>load testing</em>), tegangan (<em>stress testing</em>), dan skalabilitas (<em>scalability testing</em>) tidak termasuk dalam cakupan dokumen ini sesuai yang dinyatakan pada Bagian 1.3.</td>
+            </tr>
+            <tr>
+                <td class="step-num">3</td>
+                <td><strong>Pengujian Keamanan ST&amp;E</strong></td>
+                <td>Pengujian penetrasi, pemindaian kerentanan, dan audit kepatuhan keamanan tidak termasuk dalam cakupan dokumen ini sesuai yang dinyatakan pada Bagian 1.4.</td>
+            </tr>
+            <tr>
+                <td class="step-num">4</td>
+                <td><strong>Kompatibilitas Peramban Silang</strong></td>
+                <td>Pengujian hanya dilaksanakan pada peramban berbasis Chromium. Kompatibilitas dengan Safari, Firefox, atau peramban versi lama tidak diuji.</td>
+            </tr>
+            <tr>
+                <td class="step-num">5</td>
+                <td><strong>Kompatibilitas Perangkat Seluler</strong></td>
+                <td>Meskipun antarmuka bersifat responsif, pengujian formal pada perangkat seluler fisik (iOS/Android) tidak termasuk dalam siklus ini.</td>
+            </tr>
+            <tr>
+                <td class="step-num">6</td>
+                <td><strong>Pengiriman Notifikasi WhatsApp Aktual</strong></td>
+                <td>Pengujian dilaksanakan dalam mode simulasi (<code>FONNTE_TOKEN</code> kosong). Pengiriman pesan WhatsApp ke nomor nyata melalui Fonnte API tidak diuji secara langsung.</td>
+            </tr>
+            <tr>
+                <td class="step-num">7</td>
+                <td><strong>Mekanisme Pencadangan dan Pemulihan Data</strong></td>
+                <td>Prosedur pencadangan basis data (<em>backup</em>) dan pemulihan bencana (<em>disaster recovery</em>) tidak termasuk dalam cakupan pengujian fungsional.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box">
+        <p>Pengujian juga tidak akan mencakup fitur produk yang belum dimodifikasi dari versi sebelumnya. Mengingat <strong>BTNS v1.0</strong> merupakan rilis pertama (<em>initial release</em>) dari sistem ini, seluruh fitur yang diimplementasikan bersifat baru dan tidak terdapat komponen warisan (<em>legacy</em>) dari versi terdahulu. Oleh karena itu, pengecualian berdasarkan ketentuan ini tidak berlaku pada siklus pengujian saat ini.</p>
+    </div>
+
+    <!-- 3.3 Penyempurnaan Pendekatan -->
+    <h3 class="subsection-title">3.3 Penyempurnaan Pendekatan</h3>
+    <p class="section-desc">
+        Tidak ada perubahan pada pendekatan pengujian yang telah ditetapkan dalam Rencana Pengujian <strong>BTNS v1.0</strong> (<em>BusTicket Nusa System versi 1.0</em>).
+    </p>
+
+    <p class="section-desc">
+        Setiap perbedaan yang teridentifikasi selama pengujian diklasifikasikan ke dalam salah satu dari tiga jenis yang didefinisikan dalam Tabel 3-1:
+    </p>
+
+    <h4 class="domain-title">Tabel 3-1: Peringkat Tingkat Keparahan untuk Ketidaksesuaian</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:100px">Tingkat Keparahan</th>
+                <th>Keterangan</th>
+                <th>Contoh pada BTNS v1.0</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong style="color:#c53030;">Kritis</strong></td>
+                <td>Ketidaksesuaian yang menghentikan eksekusi program lebih lanjut. Kesalahan saat <em>runtime</em> yang menyebabkan sistem macet secara tidak dapat dijelaskan atau tidak terduga.</td>
+                <td>Kegagalan transaksi basis data pada proses pemesanan kursi yang mengakibatkan sistem berhenti merespons (<em>unrecoverable crash</em>); kegagalan koneksi basis data yang menyebabkan seluruh halaman menampilkan kesalahan 500.</td>
+            </tr>
+            <tr>
+                <td><strong style="color:#c05621;">Besar</strong></td>
+                <td>Ketidaksesuaian yang menyebabkan aplikasi tidak berfungsi sebagaimana mestinya.</td>
+                <td>Ketidakmampuan untuk mengunggah bukti pembayaran; kegagalan proses verifikasi pembayaran oleh admin; kursi yang telah dibatalkan tidak kembali tersedia pada peta kursi; E-Ticket gagal diterbitkan setelah pembayaran dikonfirmasi.</td>
+            </tr>
+            <tr>
+                <td><strong style="color:#2b6cb0;">Kecil</strong></td>
+                <td>Ketidaksesuaian yang tidak dianggap kritis atau besar.</td>
+                <td>Kesalahan ejaan pada label antarmuka; pesan validasi yang ambigu pada formulir pencarian; ketidakselarasan tata letak elemen visual pada ukuran layar tertentu; format mata uang yang tidak konsisten antar halaman.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 3.5 Spesifikasi Masukan -->
+    <h3 class="subsection-title">3.5 Spesifikasi Masukan</h3>
+    <p class="section-desc">
+        Lihat kolom <strong>Tindakan</strong> untuk spesifikasi masukan terperinci di Bagian 4 — Prosedur Pengujian. Setiap langkah pengujian mendefinisikan masukan spesifik yang harus diberikan oleh penguji, termasuk namun tidak terbatas pada: data formulir registrasi dan login, pemilihan kota asal dan tujuan pada dropdown pencarian, pemilihan kursi pada peta kursi interaktif, pengisian data penumpang, pengunggahan berkas bukti pembayaran (format JPEG/PNG/WebP, maksimum 2 MB), serta tindakan administratif berupa persetujuan atau penolakan pembayaran.
+    </p>
+
+    <!-- 3.6 Spesifikasi Keluaran -->
+    <h3 class="subsection-title">3.6 Spesifikasi Keluaran</h3>
+    <p class="section-desc">
+        Lihat kolom <strong>Hasil yang Diharapkan</strong> untuk mengetahui keluaran yang diharapkan dari setiap tindakan penguji di Bagian 4 — Prosedur Pengujian. Keluaran yang diharapkan mencakup: respons status HTTP (200, 403, 404), perubahan status pemesanan (Menunggu Pembayaran, Menunggu Verifikasi, Terkonfirmasi, Ditolak, Dibatalkan, Kadaluarsa), perhitungan otomatis harga dan jarak menggunakan formula Haversine, penerbitan kode booking unik (format <code>BUS-YYYYMMDD-XXXXXX</code>), serta pengiriman notifikasi E-Ticket melalui WhatsApp.
+    </p>
+
+    <!-- 3.7 Kebutuhan Lingkungan -->
+    <h3 class="subsection-title">3.7 Kebutuhan Lingkungan</h3>
+    <p class="section-desc">
+        SDL akan menyediakan lingkungan pengujian dan bertanggung jawab untuk membangun basis data pengujian.
+    </p>
+
+    <h4 class="domain-title">3.7.1 Perangkat Keras</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:180px">Komponen</th>
+                <th>Spesifikasi Minimum</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Prosesor</strong></td>
+                <td>Intel Core i5 / AMD Ryzen 5 atau setara</td>
+            </tr>
+            <tr>
+                <td><strong>Memori (RAM)</strong></td>
+                <td>8 GB</td>
+            </tr>
+            <tr>
+                <td><strong>Penyimpanan</strong></td>
+                <td>256 GB SSD (minimum 10 GB ruang kosong untuk basis data dan berkas unggahan)</td>
+            </tr>
+            <tr>
+                <td><strong>Jaringan</strong></td>
+                <td>Koneksi localhost atau LAN untuk akses server pengujian</td>
+            </tr>
+            <tr>
+                <td><strong>Layar</strong></td>
+                <td>Resolusi minimum 1366 &times; 768 piksel</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4 class="domain-title">3.7.2 Perangkat Lunak</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:140px">Komponen</th>
+                <th style="width:120px">Versi</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Sistem Operasi</strong></td>
+                <td>Windows 10/11, macOS, atau Ubuntu 20.04+</td>
+                <td>Lintas platform</td>
+            </tr>
+            <tr>
+                <td><strong>PHP</strong></td>
+                <td>8.2 atau lebih tinggi</td>
+                <td>Runtime utama Laravel 12</td>
+            </tr>
+            <tr>
+                <td><strong>Composer</strong></td>
+                <td>2.x</td>
+                <td>Manajer dependensi PHP</td>
+            </tr>
+            <tr>
+                <td><strong>Node.js</strong></td>
+                <td>18.x atau lebih tinggi</td>
+                <td>Kompilasi aset Tailwind CSS dan Vite</td>
+            </tr>
+            <tr>
+                <td><strong>MySQL</strong></td>
+                <td>8.0 atau lebih tinggi</td>
+                <td>Basis data relasional</td>
+            </tr>
+            <tr>
+                <td><strong>Peramban</strong></td>
+                <td>Chrome 120+ / Edge 120+</td>
+                <td>Peramban berbasis Chromium untuk pengujian antarmuka</td>
+            </tr>
+            <tr>
+                <td><strong>Git</strong></td>
+                <td>2.x</td>
+                <td>Kontrol versi kode sumber</td>
+            </tr>
+            <tr>
+                <td><strong>PHPUnit</strong></td>
+                <td>11.x</td>
+                <td>Kerangka pengujian otomatis</td>
+            </tr>
+            <tr>
+                <td><strong>Puppeteer</strong></td>
+                <td>Terbaru</td>
+                <td>Pembuatan laporan PDF</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4 class="domain-title">3.7.3 Kebutuhan Lainnya</h4>
+    <p class="section-desc">Berikut adalah persyaratan tambahan untuk mendukung integritas dan validitas pengujian:</p>
+    <ul class="scope-list">
+        <li><strong>a) ID dan kata sandi sistem.</strong> Akun admin (<code>admin@busticket.com</code>) dan akun pengguna uji coba harus telah tersedia di basis data pengujian sebelum eksekusi dimulai.</li>
+        <li><strong>b) Konektivitas Lokal.</strong> Server pengujian Laravel harus aktif pada <code>http://127.0.0.1:8000</code> melalui perintah <code>php artisan serve</code> dengan koneksi basis data MySQL yang terkonfigurasi.</li>
+        <li><strong>c)</strong> Berinteraksi dengan <strong>Modul Pencarian Rute</strong> menggunakan salinan lengkap versi produksi <code>CityDistanceService</code> dan perangkat keras serupa produksi.</li>
+        <li><strong>d)</strong> Berinteraksi dengan <strong>Modul Pemesanan Kursi</strong> menggunakan salinan lengkap versi produksi <code>BookingService</code> (termasuk mekanisme <em>pessimistic locking</em>) dan perangkat keras serupa produksi.</li>
+        <li><strong>e)</strong> Berinteraksi dengan <strong>Modul Pembayaran</strong> menggunakan salinan lengkap versi produksi proses pengunggahan bukti transfer dan verifikasi admin, serta perangkat keras serupa produksi.</li>
+        <li><strong>f)</strong> Berinteraksi dengan <strong>Modul Pricing Dinamis</strong> menggunakan salinan lengkap versi produksi <code>HolidayPricingService</code> (termasuk kalender hari raya Indonesia) dan perangkat keras serupa produksi.</li>
+        <li><strong>g)</strong> Berinteraksi dengan <strong>Modul Notifikasi WhatsApp</strong> menggunakan salinan sebagian versi produksi <code>WhatsappNotificationService</code> (mode simulasi dengan <code>FONNTE_TOKEN</code> kosong) dan perangkat keras serupa produksi.</li>
+        <li><strong>h)</strong> Berinteraksi dengan <strong>Modul E-Ticket</strong> menggunakan salinan lengkap versi produksi pembangkit PDF DomPDF dan perangkat keras serupa produksi.</li>
+        <li><strong>i)</strong> Berinteraksi dengan <strong>Modul Manajemen Admin</strong> menggunakan salinan lengkap versi produksi panel admin (CRUD bus, rute, jadwal, feedback) dan perangkat keras serupa produksi.</li>
+        <li><strong>j)</strong> Berinteraksi dengan <strong>Modul Kedaluwarsa Otomatis</strong> menggunakan salinan lengkap versi produksi logika auto-expiry (batas waktu 15 menit) dan perangkat keras serupa produksi.</li>
+    </ul>
+
+    <!-- 3A -->
+    <h4 class="domain-title">A. Domain Autentikasi dan Otorisasi</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:70px">ID</th>
+                <th style="width:160px">Fungsionalitas</th>
+                <th>Persyaratan yang Diuji</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="id-cell">UAT-01</td>
+                <td>Registrasi Pengguna</td>
+                <td>Sistem harus memungkinkan pengguna baru mendaftarkan akun dan langsung masuk ke dalam sistem setelah registrasi berhasil.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-02</td>
+                <td>Login Pengguna</td>
+                <td>Sistem harus mengautentikasi kredensial pengguna dan mengarahkannya ke halaman pencarian.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-03</td>
+                <td>Akses Admin</td>
+                <td>Sistem harus membatasi akses halaman <code>/admin/dashboard</code> hanya untuk pengguna dengan peran administrator.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-04</td>
+                <td>Logout Pengguna</td>
+                <td>Sistem harus mengakhiri sesi pengguna dan mengarahkannya kembali ke halaman utama.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 3B -->
+    <h4 class="domain-title">B. Domain Platform Publik dan Pencarian</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:70px">ID</th>
+                <th style="width:160px">Fungsionalitas</th>
+                <th>Persyaratan yang Diuji</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="id-cell">UAT-05</td>
+                <td>Tampilan Halaman Utama</td>
+                <td>Bagian hero dan daftar armada aktif harus tampil dengan benar pada halaman beranda.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-06</td>
+                <td>Modal Armada</td>
+                <td>Modal harus menampilkan spesifikasi bus yang tersedia saat pengguna mengeklik "Lihat Armada".</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-07</td>
+                <td>Pencarian Rute Sulawesi</td>
+                <td>Sistem harus menampilkan jadwal keberangkatan berdasarkan kota asal, kota tujuan, dan tanggal yang dipilih — terbatas pada wilayah Sulawesi.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-08</td>
+                <td>Validasi Pencarian</td>
+                <td>Sistem harus menampilkan pesan kesalahan validasi apabila kolom wajib tidak diisi.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 3C -->
+    <h4 class="domain-title">C. Domain Alur Pemesanan dan Pembayaran</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:70px">ID</th>
+                <th style="width:160px">Fungsionalitas</th>
+                <th>Persyaratan yang Diuji</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="id-cell">UAT-09</td>
+                <td>Pemilihan Kursi</td>
+                <td>Peta kursi interaktif harus menandai kursi yang dipilih dan menghitung total harga secara otomatis.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-10</td>
+                <td>Informasi Penumpang</td>
+                <td>Sistem harus membuat pemesanan dengan status "Menunggu Pembayaran" setelah data penumpang diisi dan dikirim.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-11</td>
+                <td>Pengunggahan Bukti Pembayaran</td>
+                <td>Status tiket harus berubah menjadi "Menunggu Verifikasi" setelah bukti pembayaran berhasil diunggah.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-12</td>
+                <td>Detail Tiket</td>
+                <td>Halaman detail harus menampilkan informasi lengkap: kode booking, rute, kursi, dan status terkini.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-13</td>
+                <td>Riwayat Pemesanan</td>
+                <td>Sistem harus menampilkan seluruh riwayat pemesanan pengguna beserta status masing-masing transaksi.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-14</td>
+                <td>Pembatalan oleh Pengguna</td>
+                <td>Sistem harus membatalkan pemesanan, mengubah status menjadi "Dibatalkan", dan melepaskan kursi agar dapat dipesan kembali.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="page-break"></div>
+<div class="content">
+    <!-- 3D -->
+    <h4 class="domain-title">D. Domain Manajemen Administrator</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:70px">ID</th>
+                <th style="width:160px">Fungsionalitas</th>
+                <th>Persyaratan yang Diuji</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="id-cell">UAT-15</td>
+                <td>Verifikasi Pembayaran</td>
+                <td>Admin harus dapat meninjau bukti pembayaran dan mengubah status menjadi "Terkonfirmasi".</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-16</td>
+                <td>Penolakan Pembayaran</td>
+                <td>Admin harus dapat menolak bukti pembayaran yang tidak valid; pengguna diberikan waktu 30 menit untuk mengunggah ulang.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-17</td>
+                <td>Manajemen Bus</td>
+                <td>Admin harus dapat menambahkan bus baru beserta detail dan gambar ke dalam sistem.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-18</td>
+                <td>Manajemen Jadwal</td>
+                <td>Admin harus dapat membuat jadwal keberangkatan baru yang langsung tersedia di hasil pencarian.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">UAT-19</td>
+                <td>Penetapan Harga Rute</td>
+                <td>Sistem harus menghitung estimasi jarak dan harga secara otomatis menggunakan formula Haversine saat admin membuat rute baru.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 3E -->
+    <h4 class="domain-title">E. Domain Otomasi Sistem</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:70px">ID</th>
+                <th style="width:160px">Fungsionalitas</th>
+                <th>Persyaratan yang Diuji</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="id-cell">UAT-20</td>
+                <td>Logika Kedaluwarsa</td>
+                <td>Sistem harus secara otomatis membatalkan pemesanan yang melewati batas waktu pembayaran (15 menit).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 3F -->
+    <h3 class="subsection-title">Dimensi Pressman (Roger S. Pressman)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:60px">ID</th>
+                <th style="width:100px">Dimensi</th>
+                <th style="width:180px">Metode Implementasi</th>
+                <th>Persyaratan yang Diuji</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="id-cell">PSM-01</td>
+                <td>Content Testing</td>
+                <td class="method-cell">test_1_content_testing_landing_page_displays_active_buses</td>
+                <td>Data armada dinamis harus tampil secara akurat pada antarmuka pelanggan.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">PSM-02</td>
+                <td>Interface Testing</td>
+                <td class="method-cell">test_2_interface_testing_contact_form</td>
+                <td>Formulir kontak harus memberikan umpan balik keberhasilan setelah pengiriman.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">PSM-03</td>
+                <td>Navigation Testing</td>
+                <td class="method-cell">test_3_navigation_testing_search_to_seat</td>
+                <td>Alur navigasi dari beranda hingga peta kursi harus berjalan tanpa hambatan.</td>
+            <tr>
+                <td class="id-cell">PSM-04</td>
+                <td>Component Testing</td>
+                <td class="method-cell">test_4_component_testing_schedule_booked_seats_logic</td>
+                <td>Logika pemesanan kursi harus menghasilkan kode booking unik dan data relasional yang benar.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">PSM-05</td>
+                <td>Configuration Testing</td>
+                <td class="method-cell">test_5_configuration_testing_database_connection</td>
+                <td>Koneksi basis data harus stabil dan lingkungan aplikasi harus tersinkronisasi.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">PSM-06</td>
+                <td>Security Testing</td>
+                <td class="method-cell">test_6_security_testing_user_cannot_access_other_booking</td>
+                <td>Upaya akses ilegal ke data pengguna lain harus mendapat respons 403 atau 404.</td>
+            </tr>
+            <tr>
+                <td class="id-cell">PSM-07</td>
+                <td>Performance Testing</td>
+                <td class="method-cell">test_7_performance_testing_response_time</td>
+                <td>Waktu respons halaman utama harus di bawah 500 milidetik.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 4: PROSEDUR PENGUJIAN                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="content">
+    <div class="section-number">BAB 4</div>
+    <h2 class="section-title">Prosedur Pengujian</h2>
+
+    <p class="section-desc">
+        Bagian ini menjelaskan prosedur pengujian langkah demi langkah untuk seluruh 20 skenario UAT dan 7 dimensi Pressman menggunakan format formal Pengujian Kualifikasi Fungsional (FQT).
+    </p>
+
+    <!-- 4A. Autentikasi -->
+    <h3 class="subsection-title">4A. Autentikasi dan Otorisasi</h3>
+
+    <!-- UAT-01 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-01: Registrasi Pengguna</span>
+            <span class="label">Keterangan:</span> <span>Memastikan pengguna baru dapat mendaftarkan akun dengan valid melalui form registrasi.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-01</span>
+            <span class="label">Prasyarat:</span> <span>Pengguna belum masuk ke sistem; menggunakan email yang belum terdaftar.</span>
+            <span class="label">Pengaturan:</span> <span>Akses publik via URL <code>/register</code>.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Input nama, email, password, dan nomor telepon valid.</td>
+                    <td>Form menerima input tanpa error validasi.</td>
+                    <td>Sesuai, input diterima tanpa kendala.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Klik tombol "Daftar Sekarang".</td>
+                    <td>Akun tersimpan di DB; User otomatis login & diarahkan ke beranda.</td>
+                    <td>Sesuai, akun terbentuk dan redirect sukses.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-02 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-02: Login Pengguna</span>
+            <span class="label">Keterangan:</span> <span>Memasukkan kredensial yang valid untuk mengakses fitur personal.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-02</span>
+            <span class="label">Prasyarat:</span> <span>Akun telah terverifikasi di database.</span>
+            <span class="label">Pengaturan:</span> <span>Akses via URL <code>/login</code>.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Masukkan Email & Password yang benar; Klik Masuk.</td>
+                    <td>Sesi dibuat; Dashboard pencarian terbuka dengan nama user di navbar.</td>
+                    <td>Sesuai, sesi login aktif dan dashboard terbuka.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-03 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-03: Akses Admin Role</span>
+            <span class="label">Keterangan:</span> <span>Memastikan hanya user dengan role 'admin' yang dapat masuk ke panel manajemen.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-03</span>
+            <span class="label">Prasyarat:</span> <span>Akun dengan role admin sedia (admin@busticket.com).</span>
+            <span class="label">Pengaturan:</span> <span>Middleware <code>admin</code> aktif di rute <code>/admin/*</code>.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Akses URL <code>/admin/dashboard</code>.</td>
+                    <td>Menampilkan panel admin berisi statistik armada & booking.</td>
+                    <td>Sesuai, panel manajemen admin terbuka dengan data valid.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-04 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-04: Logout Pengguna</span>
+            <span class="label">Keterangan:</span> <span>Tindakan keluar dari sistem untuk menghapus sesi aktif.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-04</span>
+            <span class="label">Prasyarat:</span> <span>Pengguna sedang dalam kondisi login.</span>
+            <span class="label">Pengaturan:</span> <span>Handler logout standar Laravel.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Klik tombol logout di dropdown profil.</td>
+                    <td>Sesi dihapus; akses kembali ke halaman internal (history) gagal (redirected).</td>
+                    <td>Sesuai, sesi berakhir dan akses internal ditolak.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- 4B. Platform Publik -->
+    <div class="page-break"></div>
+    <h3 class="subsection-title">4B. Platform Publik dan Pencarian</h3>
+
+    <!-- UAT-05 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-05: Visualisasi Beranda</span>
+            <span class="label">Keterangan:</span> <span>Memastikan komponen hero, rute, & daftar armada muncul dengan desain premium.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-05</span>
+            <span class="label">Prasyarat:</span> <span>Minimal 1 bus aktif tersedia di database.</span>
+            <span class="label">Pengaturan:</span> <span>Landing page view.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Kunjungi domain utama.</td>
+                    <td>Seluruh aset gambar & teks termuat sempurna.</td>
+                    <td>Sesuai, antarmuka termuat dengan elemen premium.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-06 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-06: Detail Armada (Modal)</span>
+            <span class="label">Keterangan:</span> <span>Uji fungsionalitas pop-up detail bus.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-06</span>
+            <span class="label">Prasyarat:</span> <span>Data fisik bus tersedia.</span>
+            <span class="label">Pengaturan:</span> <span>AlpineJS modal.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Klik 'Lihat Detail' pada kartu armada bus.</td>
+                    <td>Modal muncul berisi deskripsi, kapasitas, & fasilitas.</td>
+                    <td>Sesuai, modal terbuka dan berisi info teknis lengkap.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-07 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-07: Search Rute Sulawesi-Only</span>
+            <span class="label">Keterangan:</span> <span>Memastikan filter lokasi hanya membatasi wilayah Sulawesi (Sulsel, Sulut, dsb).</span>
+            <span class="label">Persyaratan:</span> <span>UAT-07</span>
+            <span class="label">Prasyarat:</span> <span>Data lokasi lokal Sulawesi tersedia di DB.</span>
+            <span class="label">Pengaturan:</span> <span>Custom Select component.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Pilih Asal (Makassar) & Tujuan (ParePare).</td>
+                    <td>Sistem memproses rute valid dalam provinsi Sulawesi.</td>
+                    <td>Sesuai, rute antar kota di Sulawesi terproses dengan benar.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-08 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-08: Validasi Input Search</span>
+            <span class="label">Keterangan:</span> <span>Pencegahan submit form pencarian yang kosong.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-08</span>
+            <span class="label">Prasyarat:</span> <span>—</span>
+            <span class="label">Pengaturan:</span> <span>HTML5 & Laravel Validation.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Klik tombol 'Search' tanpa mengisi field apapun.</td>
+                    <td>Pesan error validasi muncul meminta input wajib diisi.</td>
+                    <td>Sesuai, sistem mencegah pencarian kosong.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 4C. Alur Pemesanan -->
+    <div class="page-break"></div>
+    <h3 class="subsection-title">4C. Alur Pemesanan dan Pembayaran</h3>
+
+    <!-- UAT-09 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-09: Seleksi Kursi Interaktif</span>
+            <span class="label">Keterangan:</span> <span>Memastikan user dapat memilih kursi secara visual & harga terakumulasi real-time.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-09</span>
+            <span class="label">Prasyarat:</span> <span>Jadwal berstatus 'Active'.</span>
+            <span class="label">Pengaturan:</span> <span>SVG Interactive Map.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Pilih 3 kursi kosong.</td>
+                    <td>Kursi berubah warna menjadi terpilih; Total harga tampil di summary.</td>
+                    <td>Sesuai, seleksi kursi interaktif bekerja dengan akumulasi harga tepat.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-10 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-10: Input Data Penumpang</span>
+            <span class="label">Keterangan:</span> <span>Penyimpanan data NIK & Nama untuk setiap kursi yang dipesan.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-10</span>
+            <span class="label">Prasyarat:</span> <span>Kursi telah dipilih di langkah sebelumnya.</span>
+            <span class="label">Pengaturan:</span> <span>Dynamic Form.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Isi detail tiap pemesan & klik bayar.</td>
+                    <td>Booking ID terbuat; diarahkan ke instruksi pembayaran status 'Pending'.</td>
+                    <td>Sesuai, data penumpang tersimpan dan tagihan terbentuk.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-11 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-11: Upload Bukti Transfer</span>
+            <span class="label">Keterangan:</span> <span>Proses pengunggahan file gambar bukti bayar.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-11</span>
+            <span class="label">Prasyarat:</span> <span>Pemesanan status 'Menunggu Pembayaran'.</span>
+            <span class="label">Pengaturan:</span> <span>Laravel Storage symlink.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Pilih file struk bayar & upload.</td>
+                    <td>File tersimpan; status berubah ke 'Verifikasi Admin'.</td>
+                    <td>Sesuai, file struk terunggah dan status transaksi diperbarui.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-12 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-12: Detail Tiket Elektronik</span>
+            <span class="label">Keterangan:</span> <span>Pengecekan tampilan tiket setelah diapprove admin.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-12</span>
+            <span class="label">Prasyarat:</span> <span>Pemesanan status 'Confirmed'.</span>
+            <span class="label">Pengaturan:</span> <span>Simulasi QR Code.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Buka detail tiket final.</td>
+                    <td>Menampilkan data perjalanan & QR Code scanner valid.</td>
+                    <td>Sesuai, e-tiket muncul dengan QR Code yang berfungsi.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-13 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-13: Riwayat Pesanan User</span>
+            <span class="label">Keterangan:</span> <span>Melihat daftar histori transaksi secara kumulatif.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-13</span>
+            <span class="label">Prasyarat:</span> <span>Pernah melakukan pemesanan.</span>
+            <span class="label">Pengaturan:</span> <span>Profile section.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Akses menu 'Pesanan Saya'.</td>
+                    <td>Daftar transaksi tersusun kronologis (terbaru di atas).</td>
+                    <td>Sesuai, histori pesanan tampil lengkap dan urut.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-14 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-14: Pembatalan Mandiri</span>
+            <span class="label">Keterangan:</span> <span>Fitur membatalkan booking yang belum dibayar.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-14</span>
+            <span class="label">Prasyarat:</span> <span>Status booking 'Pending Payment'.</span>
+            <span class="label">Pengaturan:</span> <span>Status rollback logic.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Klik 'Batalkan Tiket' pada detail booking.</td>
+                    <td>Status menjadi 'Cancelled'; Kursi yang dipesan kembali tersedia di publik.</td>
+                    <td>Sesuai, pesanan dibatalkan dan kursi dilepaskan kembali.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 4D. Manajemen Administrator -->
+    <div class="page-break"></div>
+    <h3 class="subsection-title">4D. Manajemen Administrator</h3>
+
+    <!-- UAT-15 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-15: Verifikasi Pembayaran Admin</span>
+            <span class="label">Keterangan:</span> <span>Persetujuan formal oleh admin setelah verifikasi manual struk.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-15</span>
+            <span class="label">Prasyarat:</span> <span>Bukti telah diunggah oleh user.</span>
+            <span class="label">Pengaturan:</span> <span>Admin 'Confirm' action.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Admin klik 'Approve' pada list pemesanan.</td>
+                    <td>E-ticket dikirim via WhatsApp; status pemesanan terkonfirmasi.</td>
+                    <td>Sesuai, proses konfirmasi pembayaran dan notifikasi berjalan.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-16 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-16: Penolakan Pembayaran</span>
+            <span class="label">Keterangan:</span> <span>Reset status booking jika bukti bayar tidak valid.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-16</span>
+            <span class="label">Prasyarat:</span> <span>—</span>
+            <span class="label">Pengaturan:</span> <span>Reason notification.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Admin klik 'Reject' & isi alasan.</td>
+                    <td>Bukti lama dihapus; User bisa upload ulang (+30m waktu).</td>
+                    <td>Sesuai, status reset dan alasan penolakan tersampaikan.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-17 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-17: Pengelolaan Data Armada</span>
+            <span class="label">Keterangan:</span> <span>Proses Tambah/Edit/Hapus data bus di panel manajemen.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-17</span>
+            <span class="label">Prasyarat:</span> <span>Akses admin terautentikasi.</span>
+            <span class="label">Pengaturan:</span> <span>CRUD Bus module.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Simpan data bus baru dengan foto.</td>
+                    <td>Bus muncul di list admin & landing page publik.</td>
+                    <td>Sesuai, data armada tersimpan dan terpublikasi.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-18 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-18: Manajemen Jadwal Trip</span>
+            <span class="label">Keterangan:</span> <span>Pembuatan jadwal keberangkatan bus pada rute tertentu.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-18</span>
+            <span class="label">Prasyarat:</span> <span>Bus & Rute tersedia.</span>
+            <span class="label">Pengaturan:</span> <span>Schedule management.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Atur jam & tanggal keberangkatan rute Makassar.</td>
+                    <td>Jadwal muncul di pencarian tiket user; peta kursi siap pakai.</td>
+                    <td>Sesuai, jadwal operasional terbentuk dan aktif.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UAT-19 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-19: Kalkulasi Harga Haversine</span>
+            <span class="label">Keterangan:</span> <span>Otomasi perhitungan tarif berdasarkan koordinat geografis.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-19</span>
+            <span class="label">Prasyarat:</span> <span>Google Maps API / Coordinates tersedia.</span>
+            <span class="label">Pengaturan:</span> <span>Formula Haversine logic.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Input rute anyar (A ke B); koordinat diset.</td>
+                    <td>Sistem otomatis mengisi jarak (KM) & harga tiket estimasi.</td>
+                    <td>Sesuai, kalkulasi jarak dan tarif otomatis akurat.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 4E & 4F -->
+    <div class="page-break"></div>
+    <h3 class="subsection-title">4E. Otomasi & 4F. Pressman Testing</h3>
+
+    <!-- UAT-20 -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>UAT-20: Otomasi Kedaluwarsa (Auto-Expiry)</span>
+            <span class="label">Keterangan:</span> <span>Pembatalan otomatis sistem untuk menjaga ketersediaan aset kursi.</span>
+            <span class="label">Persyaratan:</span> <span>UAT-20</span>
+            <span class="label">Prasyarat:</span> <span>Booking > 15 menit tanpa aktivitas upload.</span>
+            <span class="label">Pengaturan:</span> <span>Laravel Cron Job / Task Scheduler.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">Melangkah</th>
+                    <th class="col-action">Tindakan Operator</th>
+                    <th class="col-expected">Hasil yang diharapkan</th>
+                    <th class="col-observed">Hasil yang Diamati</th>
+                    <th class="col-result">Lulus/Gagal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Tunggu jadwal scheduller berjalan.</td>
+                    <td>Booking berubah 'Expired' & kursi kembali hijau di landing page.</td>
+                    <td>Sesuai, sistem otomatis membersihkan booking macet.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PSM-01: Content Testing -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>PSM-01: Content Testing</span>
+            <span class="label">Keterangan:</span> <span>Memverifikasi data armada dinamis (BORLINDO) dan rute di halaman pencarian.</span>
+            <span class="label">Persyaratan:</span> <span>PSM-01</span>
+            <span class="label">Prasyarat:</span> <span>Database terisi armada aktif; Aplikasi telah dimuat.</span>
+            <span class="label">Pengaturan:</span> <span>Akses publik pada landing page & pencarian.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">LANGKAH</th>
+                    <th class="col-action">TINDAKAN OPERATOR</th>
+                    <th class="col-expected">HASIL YANG DIHARAPKAN</th>
+                    <th class="col-observed">HASIL YANG DIAMATI</th>
+                    <th class="col-result">LULUS/GAGAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Buka halaman utama dan navigasi ke daftar armada.</td>
+                    <td>Sistem menampilkan armada dinamis dari database tanpa error visibilitas konten.</td>
+                    <td>Sesuai, input diterima dan ditampilkan tanpa kendala.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Jalankan skrip otomasi <code>test_1_content_testing...</code> pada console.</td>
+                    <td>Verifikasi data armada "BORLINDO" berhasil diekstrak dan dicocokkan OK.</td>
+                    <td>Sesuai, skrip berhasil lulus dan berstatus Passed.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PSM-02: Interface Testing -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>PSM-02: Interface Testing</span>
+            <span class="label">Keterangan:</span> <span>Memverifikasi form kontak berfungsi pengiriman data dengan munculnya sinyal antarmuka yang ramah pengguna.</span>
+            <span class="label">Persyaratan:</span> <span>PSM-02</span>
+            <span class="label">Prasyarat:</span> <span>Pengguna sedang memuat UI form kontak.</span>
+            <span class="label">Pengaturan:</span> <span>Akses pengguna publik di frontend.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">LANGKAH</th>
+                    <th class="col-action">TINDAKAN OPERATOR</th>
+                    <th class="col-expected">HASIL YANG DIHARAPKAN</th>
+                    <th class="col-observed">HASIL YANG DIAMATI</th>
+                    <th class="col-result">LULUS/GAGAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Isi form lalu klik tombol kirim pesan pengguna.</td>
+                    <td>Form menerima input dan alert notifikasi sukses ("Pesan Anda telah teririm!") muncul di layar.</td>
+                    <td>Sesuai, notifikasi pop-up muncul tanpa error.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Jalankan skrip otomasi <code>test_2_interface_testing...</code> pada console.</td>
+                    <td>Sistem mendeteksi bahwa respons antarmuka benar-benar melambangkan status sukses UI di DOM.</td>
+                    <td>Sesuai, interaksi antarmuka merespons Passed.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PSM-03: Navigation Testing -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>PSM-03: Navigation Testing</span>
+            <span class="label">Keterangan:</span> <span>Menavigasi dari halaman beranda hingga memproses hasil di Peta Kursi (Seat Selection).</span>
+            <span class="label">Persyaratan:</span> <span>PSM-03</span>
+            <span class="label">Prasyarat:</span> <span>Jaringan internet normal dan sesi tersimpan baik.</span>
+            <span class="label">Pengaturan:</span> <span>User journey dari beranda ke peta booking.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">LANGKAH</th>
+                    <th class="col-action">TINDAKAN OPERATOR</th>
+                    <th class="col-expected">HASIL YANG DIHARAPKAN</th>
+                    <th class="col-observed">HASIL YANG DIAMATI</th>
+                    <th class="col-result">LULUS/GAGAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Navigasikan klik antar tombol pilihan rute hingga ke seleksi kursi.</td>
+                    <td>Navigasi halaman mulus; page load 200 tanpa mengalami jalan buntu navigasi atau broken links.</td>
+                    <td>Sesuai, transisi alur navigasi halaman aman.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Jalankan skrip otomasi <code>test_3_navigation_testing...</code> pada console.</td>
+                    <td>Proses simulasi crawler/HTTP visit antar URL membuktikan routing berstatus hijau OK.</td>
+                    <td>Sesuai, alur testing otomatis Passed tanpa halangan navigasi.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PSM-04: Component Testing -->
+    <div class="page-break"></div>
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>PSM-04: Component Testing</span>
+            <span class="label">Keterangan:</span> <span>Melakukan submit logika pemesanan kursi yang komprehensif.</span>
+            <span class="label">Persyaratan:</span> <span>PSM-04</span>
+            <span class="label">Prasyarat:</span> <span>Kursi belum di-booking pemesan lain.</span>
+            <span class="label">Pengaturan:</span> <span>Akses fungsional pemesanan ke DB (Logika komponen keranjang pesan).</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">LANGKAH</th>
+                    <th class="col-action">TINDAKAN OPERATOR</th>
+                    <th class="col-expected">HASIL YANG DIHARAPKAN</th>
+                    <th class="col-observed">HASIL YANG DIAMATI</th>
+                    <th class="col-result">LULUS/GAGAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Pilih status kursi nomor 1A untuk melengkapi log komponen hingga sukses menghasilkan kode invoice.</td>
+                    <td>Komponen berhasil mendaftarkan ID ke database dan menerbitkan tiket pemesanan unik sukses.</td>
+                    <td>Sesuai, modul keranjang booking memproses kursi ke database.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Jalankan skrip otomasi <code>test_4_component_testing...</code> pada console.</td>
+                    <td>Asersi jumlah kursi terpenuh diverifikasi ke dalam instance DB component relations.</td>
+                    <td>Sesuai, fungsi sistem booking mengkonfirmasi Passed hasil asersi.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PSM-05: Configuration Testing -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>PSM-05: Configuration Testing</span>
+            <span class="label">Keterangan:</span> <span>Menguji sinkronisasi stabilitas infrastruktur Dashboard Admin dan status "Online & Secure".</span>
+            <span class="label">Persyaratan:</span> <span>PSM-05</span>
+            <span class="label">Prasyarat:</span> <span>Kredensial Environment Variables terkoneksi.</span>
+            <span class="label">Pengaturan:</span> <span>Akses halaman panel dashboard server admin.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">LANGKAH</th>
+                    <th class="col-action">TINDAKAN OPERATOR</th>
+                    <th class="col-expected">HASIL YANG DIHARAPKAN</th>
+                    <th class="col-observed">HASIL YANG DIAMATI</th>
+                    <th class="col-result">LULUS/GAGAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Akses panel administratif lalu verifikasi infografis global variabel status web koneksi.</td>
+                    <td>Informasi status sistem dapat terhubung; panel metrik menunjukkan stabilitas 100%.</td>
+                    <td>Sesuai, indikator lingkungan aktif terpantau dengan baik.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Jalankan skrip otomasi <code>test_5_configuration_testing...</code> pada console.</td>
+                    <td>Pengecekan stabilitas file PDO/Connection Env dikalkukasi sebagai test integrasi hijau.</td>
+                    <td>Sesuai, file env terkoneksi dan merespons Passed dengan tepat.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PSM-06: Security Testing -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>PSM-06: Security Testing</span>
+            <span class="label">Keterangan:</span> <span>Upaya akses ilegal halaman diproteksi. Jika tidak berhak maka redirect log in.</span>
+            <span class="label">Persyaratan:</span> <span>PSM-06</span>
+            <span class="label">Prasyarat:</span> <span>Pengguna publik (guest) belum mempunyai sesi admin.</span>
+            <span class="label">Pengaturan:</span> <span>Role Based Access Control aktif mengamankan resource /admin.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">LANGKAH</th>
+                    <th class="col-action">TINDAKAN OPERATOR</th>
+                    <th class="col-expected">HASIL YANG DIHARAPKAN</th>
+                    <th class="col-observed">HASIL YANG DIAMATI</th>
+                    <th class="col-result">LULUS/GAGAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Input link privat <code>/admin</code> secara langsung lewat adres bar peramban.</td>
+                    <td>Aplikasi mendeteksi autorisasi gagal dan otomatis di redirected kembali ke panel log in otentifikasi awal.</td>
+                    <td>Sesuai, upaya akses ilegal tertahan dan dialihkan dengan kode redirect sukses.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Jalankan skrip otomasi <code>test_6_security_testing...</code> pada console.</td>
+                    <td>Kode asersi mendeteksi pengembalian URL dan code error 4xx terhadap perlakuan guest access.</td>
+                    <td>Sesuai, testing skrip berhasil mensimulasi perlindungan proteksi, status Passed.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PSM-07: Performance Testing -->
+    <div class="test-case-container">
+        <div class="test-header-top">BusTicket Nusa Premium — Pengujian Kualifikasi Fungsional</div>
+        <div class="test-metadata">
+            <span class="label">Nama Tes:</span> <span>PSM-07: Performance Testing</span>
+            <span class="label">Keterangan:</span> <span>Mengonfirmasi waktu respon muat rata-rata harus dibawah ukuran toleransi 500ms standar.</span>
+            <span class="label">Persyaratan:</span> <span>PSM-07</span>
+            <span class="label">Prasyarat:</span> <span>Aplikasi dalam operasional normal tanpa background noise berlebihan.</span>
+            <span class="label">Pengaturan:</span> <span>Tools dev network / metrik profiler standar industri.</span>
+        </div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th class="col-step">LANGKAH</th>
+                    <th class="col-action">TINDAKAN OPERATOR</th>
+                    <th class="col-expected">HASIL YANG DIHARAPKAN</th>
+                    <th class="col-observed">HASIL YANG DIAMATI</th>
+                    <th class="col-result">LULUS/GAGAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-step">1</td>
+                    <td>Muat kembali antarmuka (F5 Refresh) dan cek DevTools Network metric load time rata-rata page request.</td>
+                    <td>Respon cepat seketika dimuat dalam kalkulator dev; TTFB harus sekitar sub-200ms secara umum.</td>
+                    <td>Sesuai, rata-rata pengukuran memantulkan angka secepat ~124ms waktu real di lapangan.</td>
+                    <td>Lulus</td>
+                </tr>
+                <tr>
+                    <td class="col-step">2</td>
+                    <td>Jalankan skrip otomasi <code>test_7_performance_testing...</code> pada console.</td>
+                    <td>Simulasi respon internal membatasi eksekusi request pada waktu &lt; 500ms batas deviasi.</td>
+                    <td>Sesuai, kalkulasi query dan internal delay tercatat Passed.</td>
+                    <td>Lulus</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 5: CATATAN PROSES FQT                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="content">
+    <div class="section-number">BAB 5</div>
+    <h2 class="section-title">Catatan Proses FQT</h2>
+
+    <div class="fqt-note">
+        <h4>📌 Kesimpulan Pengujian Kualifikasi Fungsional</h4>
+        <p>
+            Berdasarkan hasil eksekusi <strong>27 skenario pengujian</strong>, sistem BusTicket Nusa Premium v1.0 dinyatakan memenuhi seluruh kriteria penerimaan. Tidak ditemukan defek kritis (Priority 1) yang menghalangi operasional sistem. Seluruh fitur utama mulai dari pencarian spesifik Sulawesi hingga otomasi pembatalan kursi telah tervalidasi dengan baik.
+        </p>
+    </div>
+
+        <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Kegagalan</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Pengecualian</div>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Kesimpulan:</strong> Berdasarkan hasil pengujian yang telah dilaksanakan, sistem BusTicket Nusa Premium v1.0 dinyatakan telah memenuhi seluruh persyaratan fungsional yang ditentukan dalam Laporan RTM. Dokumen ini disahkan sebagai bukti kelulusan Pengujian Kualifikasi Fungsional (FQT) dan menjadi dasar persetujuan untuk rilis ke lingkungan produksi.</p>
+    </div>
+
+    <!-- Signature Block -->
+    <div class="signature-block">
+        <div class="signature-item">
+            <div class="sig-role">Pemimpin Pengembangan Sistem (SDL)</div>
+            <div class="sig-line">____________________________</div>
+            <div class="sig-date">Tanggal: ___ / ___ / 2026</div>
+        </div>
+        <div class="signature-item">
+            <div class="sig-role">Ketua Tim Penguji (QA Lead)</div>
+            <div class="sig-line">____________________________</div>
+            <div class="sig-date">Tanggal: ___ / ___ / 2026</div>
+        </div>
+    </div>
+
+    <br><br>
+    <p style="text-align:center; color:var(--text-muted); font-size:8pt; letter-spacing:1px;">
+        — Akhir Dokumen —<br>
+        Spesifikasi Pengujian dan Prosedur • BusTicket Nusa Premium v1.0 • &copy; 2026
+    </p>
+</div>
+
+</body>
+</html>
